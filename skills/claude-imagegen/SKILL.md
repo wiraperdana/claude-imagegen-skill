@@ -39,9 +39,11 @@ Cukup sampaikan sekali per sesi, kecuali isi rujukannya berubah jenis.
 2. **Tulis brief** dalam bahasa Inggris memakai `references/brief-template.md`. Sebutkan teks yang diizinkan **persis**, lalu larang teks lain, watermark, dan logo.
 3. **Jalankan skrip:**
    ```bash
-   scripts/gen.sh --out <path/nama.png> --brief <brief.txt> [--ref <gambar.png>]... [--webp 1400]
+   scripts/gen.sh --out <path/nama.png> --brief <brief.txt> [--ref <gambar.png>]... [--style-guide <AGENTS.md>] [--no-refine] [--webp 1400]
    ```
    Skrip menambahkan instruksi simpan ke brief, mengirim brief lewat stdin, dan menyalin hasilnya. Brief harus lewat stdin karena opsi `-i` milik Codex menelan argumen posisi sesudahnya. Pakai `--dry-run` untuk melihat perintahnya tanpa memakai kuota.
+   **Refine oleh Codex (default).** Sebelum menggambar, Codex bertindak sebagai art director: ia menulis ulang brief jadi prompt yang lebih kuat, dengan satu gagasan utama, hierarki visual yang jelas, dan metafora visual yang langsung dipahami orang awam. Angka, nama, sitasi, dan istilah teknis wajib dipertahankan persis. Prompt hasil refine dan daftar teks di gambar disimpan ke `<nama>.refined.txt`. Pakai `--no-refine` bila brief harus dipakai apa adanya, misalnya untuk edit sempit.
+   **Style guide.** `--style-guide <file.md>`, atau variabel lingkungan `CLAUDE_IMAGEGEN_STYLE_GUIDE`, melampirkan aturan bahasa dan pedagogi, misalnya `AGENTS.md` sebuah workspace. Codex hanya menerapkan aturan bahasa, gaya kalimat, dan pedagogi dari berkas itu.
 4. **Periksa hasil secara visual.** Buka PNG-nya, lalu cek daftar di `references/qa-checklist.md`: ejaan setiap label, arah panah, tidak ada teks liar, rasio, dan kecocokan gaya.
 5. **Revisi bila perlu**, paling banyak dua putaran. Pilih salah satu cara:
    - sunting brief lalu jalankan ulang, atau
@@ -52,6 +54,7 @@ Cukup sampaikan sekali per sesi, kecuali isi rujukannya berubah jenis.
 
 - `<nama>.png`: gambar asli dari Codex.
 - `<nama>.brief.txt`: brief yang dipakai, supaya gambar bisa dibuat ulang atau direvisi.
+- `<nama>.refined.txt`: prompt hasil refine Codex dan daftar teks yang muncul di gambar. Pakai untuk memeriksa ejaan dan angka.
 - `<nama>.webp`: bila `--webp` diberikan, lebar sesuai angka dan rasio tetap.
 
 Codex juga menyimpan salinan asli di `~/.codex/generated_images/`.
