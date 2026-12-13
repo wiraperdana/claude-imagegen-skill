@@ -40,6 +40,7 @@ Rules for refining:
 - You may shorten or rephrase on-image wording only to make it clearer and simpler, and only if a style guide is provided below; then follow its language rules. Never add facts.
 - Teach before you impress: if the slide introduces a technical idea, show the everyday situation first, then map it to the technical concept.
 - Prefer fewer, larger words over many small ones. Remove decoration that carries no meaning.
+- If the brief says an attached reference image decides the layout, keep that layout faithfully: the same arrangement of title area, strips, panel rows, connectors, side notes, and overall density. Map the brief's content into that structure instead of simplifying it into fewer panels. Take colors from the brief, not from the reference.
 REFINE
     if [[ -n "$guide" ]]; then
       echo
