@@ -10,4 +10,10 @@ Buka gambar hasil, lalu periksa satu per satu. Gambar yang gagal di butir 1 samp
 6. **Kepantasan.** Karakter sesuai konteks pengguna, tanpa stereotip, dan tanpa wajah tokoh nyata.
 7. **Kesesuaian makna.** Adegan mendukung konsep yang dijelaskan, tanpa menambah klaim yang tidak ada di materi.
 
+Untuk lembar beberapa adegan, periksa juga:
+
+8. **Jumlah dan urutan adegan.** Sesuai brief, dari kiri ke kanan lalu ke bawah.
+9. **Tokoh yang sama.** Bentuk, warna, dan ciri wajahnya tetap di semua adegan.
+10. **Hasil potongan.** Tidak ada serpihan dari adegan sebelah, dan tidak ada bagian yang terpotong.
+
 Laporkan hasil pemeriksaan ke pengguna dalam satu atau dua kalimat. Sebutkan butir yang masih kurang, walaupun kecil.

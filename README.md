@@ -8,7 +8,7 @@ Alurnya empat langkah: agent menulis brief, `codex exec` membuat gambar dengan r
 
 - [Codex CLI](https://github.com/openai/codex) terpasang dan login dengan akun ChatGPT (`codex login status`).
 - Fitur `image_generation` aktif (`codex features list | grep image_generation`).
-- Opsional: `cwebp` untuk keluaran WebP.
+- Opsional: `cwebp` untuk keluaran WebP, serta Pillow dan numpy untuk memotong lembar.
 
 ## Pasang
 
@@ -31,6 +31,13 @@ Langsung dari terminal:
 ```bash
 skills/claude-imagegen/scripts/gen.sh --out art/pushpull.png --brief brief.txt --ref style.png --webp 1400
 skills/claude-imagegen/scripts/gen.sh --out art/test.png --brief brief.txt --dry-run   # lihat perintah tanpa memakai kuota
+```
+
+Untuk banyak ilustrasi kecil, satu lembar bisa memuat beberapa adegan lalu dipotong otomatis:
+
+```bash
+skills/claude-imagegen/scripts/batch.sh --jobs 4 img/*.brief.txt -- --ref img/tokoh.png --no-refine
+skills/claude-imagegen/scripts/potong.py img/langkah.png --kisi 5x1 --out img/potongan/
 ```
 
 Template brief dan contoh yang sudah teruji ada di `skills/claude-imagegen/references/brief-template.md`.

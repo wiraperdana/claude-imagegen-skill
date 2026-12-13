@@ -35,6 +35,22 @@ Right half, label 'PULL': a customer at the counter shows an order on a phone. A
 Text allowed in the image, exactly: 'PUSH', 'PULL', 'Forecast: 100', 'Order #27'. No other text, no watermark, no logos. Indonesian characters, modest clothing.
 ```
 
+## Contoh lembar beberapa adegan
+
+Contoh ini teruji untuk satu deck penuh. Kalimat tentang celah putih dan larangan panah membuat lembar mudah dipotong.
+
+```text
+Wide 3:1 panoramic image. FIVE separate small vignettes in one single row, evenly spaced, equal size, wide clear white gaps between them, no borders, no arrows between them, not touching each other.
+1: the robot receives a question from a speech bubble.
+2: the robot searches a bookshelf with a magnifying glass.
+3: the robot joins two puzzle pieces of different colors.
+4: the robot hands over a gift box with a ribbon.
+5: the robot writes in a notebook.
+STYLE: hand-drawn study-notebook illustration, confident navy ink outlines, soft colored-pencil fill in pastel colors. Pure flat white background (#FFFFFF), no paper texture, no background shadow. The robot must match the character in the attached reference exactly. ABSOLUTELY NO text, letters, digits, logos or watermark. Papers and screens show only abstract lines or simple shapes.
+```
+
+Untuk kisi, ganti kalimat pertama menjadi: `Landscape 3:2 image. SIX separate small vignettes in a strict 3 columns x 2 rows grid, equal size, wide clear white gaps ...`. Tulis satu tindakan konkret per adegan, dengan benda yang bisa digambar.
+
 ## Brief revisi
 
 Untuk perbaikan kecil, lampirkan hasil sebelumnya sebagai `--ref`, lalu tulis instruksi sempit:

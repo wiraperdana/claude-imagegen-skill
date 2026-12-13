@@ -22,7 +22,7 @@ Bila agent yang berjalan **adalah Codex sendiri**, pakai alat `image_gen` bawaan
 
 1. `codex` ada di PATH dan sudah login dengan akun ChatGPT. Periksa dengan `codex login status`.
 2. Fitur `image_generation` aktif. Periksa dengan `codex features list | grep image_generation`.
-3. Opsional: `cwebp` untuk WebP, dan `sips` (macOS) atau Python Pillow untuk membaca ukuran gambar.
+3. Opsional: `cwebp` untuk WebP, dan `sips` (macOS) atau Python Pillow untuk membaca ukuran gambar. Pemotong lembar memerlukan Pillow dan numpy.
 
 Bila prasyarat tidak terpenuhi, berhenti dan sebutkan yang kurang. Jangan beralih diam-diam ke API berbayar.
 
@@ -50,11 +50,32 @@ Cukup sampaikan sekali per sesi, kecuali isi rujukannya berubah jenis.
    - lampirkan hasil sebelumnya sebagai `--ref` dengan instruksi edit yang sempit, misalnya "Keep everything, change only the label X to Y."
 6. **Serahkan.** Laporkan path PNG, path WebP bila ada, ukuran piksel, dan hasil pemeriksaan visual. Sebutkan juga kekurangan yang masih ada.
 
+## Banyak ilustrasi sekaligus: satu lembar, beberapa adegan
+
+Pakai cara ini untuk deck, modul, atau seri yang butuh lebih dari empat ilustrasi kecil. Satu lembar berisi beberapa adegan tanpa teks, lalu dipotong menjadi berkas terpisah. Gayanya lebih seragam karena adegan digambar bersamaan, dan kuotanya lebih hemat.
+
+1. **Kelompokkan adegan** yang muncul di slide atau halaman yang sama. Isi yang teruji: 3 sampai 6 adegan dalam satu baris (rasio 3:1), atau kisi 2x2, 3x2, dan 4x2 (rasio 3:2). Ikon sampai 4x4 (rasio 1:1).
+2. **Tulis brief** memakai contoh lembar di `references/brief-template.md`. Label, angka, dan panah antaradegan ditambahkan belakangan di slide sebagai teks asli.
+3. **Buat satu lembar tokoh lebih dulu** dan periksa. Sesudah disetujui, lampirkan sebagai `--ref` untuk semua lembar berikutnya.
+4. **Jalankan beberapa brief bersamaan.** Gambar yang sudah ada dilewati, jadi perintah yang sama aman diulang untuk yang gagal.
+   ```bash
+   scripts/batch.sh --jobs 4 img/*.brief.txt -- --ref img/tokoh.png --no-refine
+   ```
+   Pakai `--no-refine`, karena tahap refine cenderung menyederhanakan jumlah adegan. Sebutkan jumlah gambar ke pengguna sebelum menjalankan.
+5. **Periksa lembar utuhnya,** lalu potong:
+   ```bash
+   scripts/potong.py img/langkah.png --kisi 5x1 --out img/potongan/
+   ```
+   Baris `PERIKSA:` berarti garis potong terpaksa melewati gambar atau ada sel kosong. Buka potongannya sebelum dipakai.
+
+Bila satu lembar memuat tambahan yang tidak diminta, misalnya tokoh kecil yang menempel di setiap ikon, lampirkan lembar itu sebagai rujukan dan minta satu perubahan saja.
+
 ## Keluaran
 
 - `<nama>.png`: gambar asli dari Codex.
 - `<nama>.brief.txt`: brief yang dipakai, supaya gambar bisa dibuat ulang atau direvisi.
 - `<nama>.refined.txt`: prompt hasil refine Codex dan daftar teks yang muncul di gambar. Pakai untuk memeriksa ejaan dan angka.
+- `<nama>.log`: catatan proses dari `batch.sh`, dibaca saat ada gambar yang gagal.
 - `<nama>.webp`: bila `--webp` diberikan, lebar sesuai angka dan rasio tetap.
 
 Codex juga menyimpan salinan asli di `~/.codex/generated_images/`.
